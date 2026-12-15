@@ -4,6 +4,8 @@ Scores a job posting for fraud and sorts it into Low, Medium or High risk.
 Naive Bayes (text only) is the baseline; Random Forest (text and metadata) is the main model.
 Training runs offline with scikit-learn. The API is a FastAPI app on a Cloudflare Python Worker.
 
+**Live demo:** https://job-fraud-detection.harith-610.workers.dev
+
 ## How it works
 
 ```
@@ -19,6 +21,7 @@ data/raw/DataSet.csv -> ml.clean -> ml.train -> ml.export -> src/jobfraud/model.
 | `ml/export.py` | Packs both models into one small binary file |
 | `src/jobfraud/model.py` | Scores postings in pure Python and explains the score |
 | `src/entry.py` | The API |
+| `public/` | The dashboard: analyse a posting, history (kept in the browser), model performance |
 
 scikit-learn is not shipped to the Worker. `tests/test_model.py` checks that the exported
 models give the same probabilities as scikit-learn on every test posting.
@@ -40,7 +43,7 @@ uv run python -m ml.export
 uv run pytest
 ```
 
-3. Start the API locally, or deploy it:
+3. Start the API and dashboard locally, or deploy it:
 
 ```bash
 uv run pywrangler dev

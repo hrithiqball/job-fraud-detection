@@ -12,3 +12,6 @@ models/*.joblib
 
 # Report document, kept out of the public repo
 *.docx
+
+# Local tool settings
+.claude/

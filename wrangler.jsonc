@@ -4,5 +4,7 @@
   "main": "src/entry.py",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["python_workers"],
+  // The dashboard. Files are served first; anything else (/api/...) goes to the Worker.
+  "assets": { "directory": "./public" },
   "observability": { "enabled": true }
 }
