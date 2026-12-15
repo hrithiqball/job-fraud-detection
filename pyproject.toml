@@ -1,0 +1,18 @@
+[project]
+name = "job-fraud-detection"
+version = "0.1.0"
+description = "Fraudulent Job Posting System: offline training pipeline and Cloudflare Python Worker API"
+requires-python = ">=3.13"
+# Only these get bundled into the Worker. Keep the heavy ML libraries in the `ml` group.
+dependencies = ["fastapi"]
+
+[dependency-groups]
+ml = ["numpy", "pandas", "scikit-learn", "imbalanced-learn", "joblib"]
+dev = ["pytest", "httpx", "workers-py", "workers-runtime-sdk"]
+
+[tool.uv]
+default-groups = ["dev", "ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]

@@ -1,0 +1,14 @@
+.venv/
+.venv-workers/
+python_modules/
+node_modules/
+.wrangler/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/processed/*.csv
+models/*.joblib
+.DS_Store
+
+# Report document, kept out of the public repo
+*.docx

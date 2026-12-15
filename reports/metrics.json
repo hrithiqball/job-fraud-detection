@@ -1,0 +1,330 @@
+{
+  "seed": 42,
+  "train": {
+    "rows": 12540,
+    "fraud": 564
+  },
+  "test": {
+    "rows": 3135,
+    "fraud": 141
+  },
+  "risk_thresholds": {
+    "low_below": 0.35,
+    "high_above": 0.65
+  },
+  "models": {
+    "nb": {
+      "best_params": {
+        "clf__alpha": 0.01,
+        "features__max_features": 5000
+      },
+      "cv_f1": 0.5788,
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.9419,
+        "precision": 0.4276,
+        "recall": 0.8582,
+        "f1": 0.5708,
+        "pr_auc": 0.7771,
+        "confusion": {
+          "tp": 121,
+          "fp": 162,
+          "fn": 20,
+          "tn": 2832
+        }
+      },
+      "test_tuned_threshold": {
+        "threshold": 0.875,
+        "accuracy": 0.9697,
+        "precision": 0.6667,
+        "recall": 0.6525,
+        "f1": 0.6595,
+        "pr_auc": 0.7771,
+        "confusion": {
+          "tp": 92,
+          "fp": 46,
+          "fn": 49,
+          "tn": 2948
+        }
+      },
+      "test_risk_tiers": {
+        "low": {
+          "postings": 2794,
+          "fraud": 15
+        },
+        "medium": {
+          "postings": 124,
+          "fraud": 18
+        },
+        "high": {
+          "postings": 217,
+          "fraud": 108
+        }
+      },
+      "unseen_employers_cv": {
+        "threshold": 0.5,
+        "accuracy": 0.8579,
+        "precision": 0.201,
+        "recall": 0.7262,
+        "f1": 0.3149,
+        "pr_auc": 0.4685,
+        "confusion": {
+          "tp": 512,
+          "fp": 2035,
+          "fn": 193,
+          "tn": 12935
+        }
+      }
+    },
+    "rf": {
+      "best_params": {
+        "clf__max_features": 0.05,
+        "clf__min_samples_leaf": 1,
+        "features__max_features": 5000
+      },
+      "cv_f1": 0.7711,
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.9844,
+        "precision": 0.951,
+        "recall": 0.6879,
+        "f1": 0.7984,
+        "pr_auc": 0.8927,
+        "confusion": {
+          "tp": 97,
+          "fp": 5,
+          "fn": 44,
+          "tn": 2989
+        }
+      },
+      "test_tuned_threshold": {
+        "threshold": 0.425,
+        "accuracy": 0.9847,
+        "precision": 0.8974,
+        "recall": 0.7447,
+        "f1": 0.814,
+        "pr_auc": 0.8927,
+        "confusion": {
+          "tp": 105,
+          "fp": 12,
+          "fn": 36,
+          "tn": 2982
+        }
+      },
+      "test_risk_tiers": {
+        "low": {
+          "postings": 2983,
+          "fraud": 25
+        },
+        "medium": {
+          "postings": 71,
+          "fraud": 35
+        },
+        "high": {
+          "postings": 81,
+          "fraud": 81
+        }
+      },
+      "unseen_employers_cv": {
+        "threshold": 0.5,
+        "accuracy": 0.9758,
+        "precision": 0.9245,
+        "recall": 0.5035,
+        "f1": 0.652,
+        "pr_auc": 0.7181,
+        "confusion": {
+          "tp": 355,
+          "fp": 29,
+          "fn": 350,
+          "tn": 14941
+        }
+      }
+    },
+    "rf_text_only": {
+      "best_params": {
+        "clf__max_features": 0.05,
+        "clf__min_samples_leaf": 1,
+        "features__max_features": 5000
+      },
+      "cv_f1": null,
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.9821,
+        "precision": 0.967,
+        "recall": 0.6241,
+        "f1": 0.7586,
+        "pr_auc": 0.841,
+        "confusion": {
+          "tp": 88,
+          "fp": 3,
+          "fn": 53,
+          "tn": 2991
+        }
+      },
+      "test_tuned_threshold": {
+        "threshold": 0.365,
+        "accuracy": 0.9796,
+        "precision": 0.7984,
+        "recall": 0.7305,
+        "f1": 0.763,
+        "pr_auc": 0.841,
+        "confusion": {
+          "tp": 103,
+          "fp": 26,
+          "fn": 38,
+          "tn": 2968
+        }
+      },
+      "test_risk_tiers": {
+        "low": {
+          "postings": 3001,
+          "fraud": 35
+        },
+        "medium": {
+          "postings": 60,
+          "fraud": 32
+        },
+        "high": {
+          "postings": 74,
+          "fraud": 74
+        }
+      },
+      "unseen_employers_cv": {
+        "threshold": 0.5,
+        "accuracy": 0.9741,
+        "precision": 0.8785,
+        "recall": 0.4922,
+        "f1": 0.6309,
+        "pr_auc": 0.6777,
+        "confusion": {
+          "tp": 347,
+          "fp": 48,
+          "fn": 358,
+          "tn": 14922
+        }
+      }
+    }
+  },
+  "rf_top_features": [
+    {
+      "feature": "missing_company_profile",
+      "importance": 0.07761
+    },
+    {
+      "feature": "has_company_logo",
+      "importance": 0.05978
+    },
+    {
+      "feature": "growing",
+      "importance": 0.01726
+    },
+    {
+      "feature": "encouraged",
+      "importance": 0.01476
+    },
+    {
+      "feature": "moneytoken",
+      "importance": 0.01342
+    },
+    {
+      "feature": "earn",
+      "importance": 0.01333
+    },
+    {
+      "feature": "moneytoken moneytoken",
+      "importance": 0.01118
+    },
+    {
+      "feature": "has_questions",
+      "importance": 0.01072
+    },
+    {
+      "feature": "data entry",
+      "importance": 0.01071
+    },
+    {
+      "feature": "team",
+      "importance": 0.00941
+    },
+    {
+      "feature": "oil",
+      "importance": 0.00856
+    },
+    {
+      "feature": "passionate",
+      "importance": 0.00828
+    },
+    {
+      "feature": "applicable",
+      "importance": 0.00793
+    },
+    {
+      "feature": "administrative",
+      "importance": 0.00793
+    },
+    {
+      "feature": "web",
+      "importance": 0.0079
+    },
+    {
+      "feature": "required_education=bachelor's degree",
+      "importance": 0.00785
+    },
+    {
+      "feature": "computer",
+      "importance": 0.00681
+    },
+    {
+      "feature": "time",
+      "importance": 0.00605
+    },
+    {
+      "feature": "new",
+      "importance": 0.00585
+    },
+    {
+      "feature": "creative",
+      "importance": 0.00575
+    },
+    {
+      "feature": "entry",
+      "importance": 0.00569
+    },
+    {
+      "feature": "world",
+      "importance": 0.00533
+    },
+    {
+      "feature": "link",
+      "importance": 0.00518
+    },
+    {
+      "feature": "benefits",
+      "importance": 0.00504
+    },
+    {
+      "feature": "leveraging",
+      "importance": 0.00453
+    },
+    {
+      "feature": "staffing",
+      "importance": 0.00414
+    },
+    {
+      "feature": "function=administrative",
+      "importance": 0.00413
+    },
+    {
+      "feature": "clerk",
+      "importance": 0.00402
+    },
+    {
+      "feature": "digital",
+      "importance": 0.00395
+    },
+    {
+      "feature": "companies",
+      "importance": 0.00367
+    }
+  ]
+}

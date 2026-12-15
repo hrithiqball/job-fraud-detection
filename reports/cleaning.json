@@ -1,0 +1,37 @@
+{
+  "raw_rows": 17880,
+  "raw_fraud": 866,
+  "empty_text_removed": 0,
+  "conflicting_label_rows_removed": 0,
+  "duplicate_rows_removed": 2205,
+  "duplicate_fraud_rows_removed": 161,
+  "clean_rows": 15675,
+  "clean_fraud": 705,
+  "clean_fraud_rate": 0.045,
+  "fraud_rate_by_signal": {
+    "telecommuting": {
+      "0": 0.0434,
+      "1": 0.0795
+    },
+    "has_company_logo": {
+      "0": 0.1495,
+      "1": 0.0196
+    },
+    "has_questions": {
+      "0": 0.0605,
+      "1": 0.0292
+    },
+    "missing_salary_range": {
+      "0": 0.0712,
+      "1": 0.0396
+    },
+    "missing_industry": {
+      "0": 0.0439,
+      "1": 0.0478
+    },
+    "missing_company_profile": {
+      "0": 0.0191,
+      "1": 0.1527
+    }
+  }
+}
