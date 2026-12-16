@@ -58,8 +58,7 @@ uv run python -m ml.export
 uv run pytest
 ```
 
-3. Set up keys. From the Clerk Dashboard (API keys), copy the publishable key into
-   `web/.env.local` as `VITE_CLERK_PUBLISHABLE_KEY` and into `wrangler.jsonc` as `CLERK_PUBLISHABLE_KEY`.
+3. Set up keys. The Clerk publishable key (not secret) is already in `web/.env` and `wrangler.jsonc`.
    Put the admin password in `.dev.vars` (see `.dev.vars.example`) for local runs, and as a secret for
    the deployed Worker:
 

@@ -21,8 +21,8 @@
     }
   ],
   "vars": {
-    // Not secret. Same value as VITE_CLERK_PUBLISHABLE_KEY in web/.env.local.
-    "CLERK_PUBLISHABLE_KEY": "",
+    // Not secret. Same value as VITE_CLERK_PUBLISHABLE_KEY in web/.env.
+    "CLERK_PUBLISHABLE_KEY": "pk_test_cmVmaW5lZC1zdGFnLTk2Ni5jbGVyay5hY2NvdW50cy5kZXYk",
     // Optional, comma-separated: the sites allowed to use a Clerk session, e.g. https://job-fraud-detection.harith-610.workers.dev
     "CLERK_AUTHORIZED_PARTIES": "",
     "ADMIN_EMAIL": "admin@fraud.pixcel.org"
