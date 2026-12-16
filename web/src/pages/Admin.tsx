@@ -1,3 +1,4 @@
+import { Check, CircleAlert, CircleX, Eye, EyeOff, Flag, Inbox, LogOut, RotateCcw, ShieldCheck, User } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { adminApi, adminToken, ApiError, formatDate, pct, type Risk } from "../api";
@@ -31,6 +32,12 @@ const REASONS: Record<string, string> = {
   too_good: "Too good to be true",
   other: "Something else",
 };
+const TILE_ICONS: Record<string, React.ReactNode> = {
+  all: <Inbox size={18} aria-hidden="true" />,
+  open: <Flag size={18} aria-hidden="true" />,
+  confirmed: <CircleAlert size={18} aria-hidden="true" />,
+  dismissed: <Check size={18} aria-hidden="true" />,
+};
 const STATUS: Record<Status, string> = { open: "Open", confirmed: "Confirmed fraud", dismissed: "Dismissed" };
 
 export default function Admin() {
@@ -39,7 +46,7 @@ export default function Admin() {
     <>
       <header>
         <div className="bar">
-          <Link to="/" className="brand">Fraudulent Job Postings Detection System</Link>
+          <Link to="/" className="brand"><ShieldCheck size={22} aria-hidden="true" />Fraudulent Job Postings Detection System</Link>
           <span className="tag">Admin</span>
           {signedIn && (
             <button
@@ -50,6 +57,7 @@ export default function Admin() {
                 setSignedIn(false);
               }}
             >
+              <LogOut size={16} aria-hidden="true" />
               Sign out
             </button>
           )}
@@ -127,13 +135,14 @@ function Reports({ onExpired }: { onExpired: () => void }) {
         {([["", "All reports", total], ...(Object.keys(STATUS) as Status[]).map((s) => [s, STATUS[s], counts[s] ?? 0])] as [
           "" | Status, string, number][]).map(([key, label, n]) => (
           <button key={label} className={`tile${filter === key ? " selected" : ""}`} onClick={() => setFilter(key)}>
+            <span className={`tile-icon ${key || "all"}`}>{TILE_ICONS[key || "all"]}</span>
             <b>{n}</b>
             <span>{label}</span>
           </button>
         ))}
       </div>
       <div className="card">
-        {data?.items.length === 0 && <p className="sub">No reports here.</p>}
+        {data?.items.length === 0 && <p className="sub empty"><Inbox size={28} aria-hidden="true" />No reports here.</p>}
         {data?.items.map((r) => (
           <article key={r.id} className="report">
             <div className="report-head">
@@ -149,18 +158,19 @@ function Reports({ onExpired }: { onExpired: () => void }) {
             </div>
             <div className="report-body">
               <span><RiskBadge level={r.risk_category} /> {pct(r.fraud_probability)}</span>
-              <span><b>Reason:</b> {REASONS[r.reason] ?? r.reason}</span>
-              <span><b>By:</b> {r.reporter_email || r.user_id}</span>
+              <span><Flag size={14} aria-hidden="true" /><b>Reason:</b> {REASONS[r.reason] ?? r.reason}</span>
+              <span><User size={14} aria-hidden="true" /><b>By:</b> {r.reporter_email || r.user_id}</span>
               {r.label && <span><b>EMSCAD label:</b> {r.label}</span>}
             </div>
             {r.details && <p className="quote">“{r.details}”</p>}
             <div className="actions start">
               <button className="plain" onClick={() => setOpen(open === r.id ? null : r.id)}>
+                {open === r.id ? <EyeOff size={15} aria-hidden="true" /> : <Eye size={15} aria-hidden="true" />}
                 {open === r.id ? "Hide posting" : "View posting"}
               </button>
-              {r.status !== "confirmed" && <button className="plain danger" onClick={() => setStatus(r.id, "confirmed")}>Confirm fraud</button>}
-              {r.status !== "dismissed" && <button className="plain" onClick={() => setStatus(r.id, "dismissed")}>Dismiss</button>}
-              {r.status !== "open" && <button className="plain" onClick={() => setStatus(r.id, "open")}>Reopen</button>}
+              {r.status !== "confirmed" && <button className="plain danger" onClick={() => setStatus(r.id, "confirmed")}><CircleAlert size={15} aria-hidden="true" />Confirm fraud</button>}
+              {r.status !== "dismissed" && <button className="plain" onClick={() => setStatus(r.id, "dismissed")}><CircleX size={15} aria-hidden="true" />Dismiss</button>}
+              {r.status !== "open" && <button className="plain" onClick={() => setStatus(r.id, "open")}><RotateCcw size={15} aria-hidden="true" />Reopen</button>}
             </div>
             {open === r.id && (
               <dl className="posting">

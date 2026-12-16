@@ -1,4 +1,5 @@
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
+import { Briefcase, ChartColumn, History as HistoryIcon, ScanSearch, ShieldCheck } from "lucide-react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes } from "react-router";
@@ -16,13 +17,14 @@ function Header() {
     <header>
       <div className="bar">
         <Link to="/" className="brand">
+          <ShieldCheck size={22} aria-hidden="true" />
           Fraudulent Job Postings Detection System
         </Link>
         <nav aria-label="Pages">
-          <NavLink to="/jobs">Job Applications</NavLink>
-          <NavLink to="/analyse">Analyse</NavLink>
-          <NavLink to="/history">History</NavLink>
-          <NavLink to="/performance">Model</NavLink>
+          <NavLink to="/jobs"><Briefcase size={16} aria-hidden="true" />Job Applications</NavLink>
+          <NavLink to="/analyse"><ScanSearch size={16} aria-hidden="true" />Analyse</NavLink>
+          <NavLink to="/history"><HistoryIcon size={16} aria-hidden="true" />History</NavLink>
+          <NavLink to="/performance"><ChartColumn size={16} aria-hidden="true" />Model</NavLink>
         </nav>
         <div className="account">
           <Show when="signed-out">

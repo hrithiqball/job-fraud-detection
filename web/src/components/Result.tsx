@@ -1,4 +1,5 @@
 import { useUser } from "@clerk/react";
+import { CircleCheck, Flag } from "lucide-react";
 import { useRef, useState } from "react";
 import { api, pct, type Analysis, type Risk } from "../api";
 
@@ -91,7 +92,7 @@ export function ReportButton({ analysis, onReported }: { analysis: Analysis; onR
   const [state, setState] = useState<"idle" | "sending" | "done" | string>(analysis.reported ? "done" : "idle");
 
   if (state === "done")
-    return <p className="note">You reported this posting. The admin team will review it.</p>;
+    return <p className="note"><CircleCheck size={16} aria-hidden="true" />You reported this posting. The admin team will review it.</p>;
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -117,11 +118,12 @@ export function ReportButton({ analysis, onReported }: { analysis: Analysis; onR
   return (
     <>
       <button type="button" className="plain danger" onClick={() => dialog.current?.showModal()}>
+        <Flag size={15} aria-hidden="true" />
         Report this posting
       </button>
       <dialog ref={dialog} className="card">
         <form onSubmit={send}>
-          <h2>Report “{analysis.title}”</h2>
+          <h2><Flag size={18} aria-hidden="true" />Report “{analysis.title}”</h2>
           <p className="sub">Reports go to the admin team, who check suspicious postings.</p>
           <fieldset>
             <legend>What's wrong with it?</legend>

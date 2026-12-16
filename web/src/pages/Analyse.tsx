@@ -1,3 +1,4 @@
+import { ScanSearch } from "lucide-react";
 import { useState } from "react";
 import { api, type Analysis } from "../api";
 import { ResultCard } from "../components/Result";
@@ -125,6 +126,7 @@ export default function Analyse() {
             <label className="inline"><input {...flag("telecommuting")} /> Remote work</label>
           </fieldset>
           <button className="primary" disabled={busy} style={{ marginTop: 20 }}>
+            <ScanSearch size={17} aria-hidden="true" />
             {busy ? "Analysing…" : "Analyse posting"}
           </button>
           <p className="error" role="alert">{error}</p>
