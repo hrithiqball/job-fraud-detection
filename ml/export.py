@@ -1,4 +1,4 @@
-"""Step 3: pack the trained models for the Worker.   uv run python -m ml.export"""
+"""Step 3: pack the trained Random Forest for the Worker.   uv run python -m ml.export"""
 
 import gzip
 import json
@@ -46,30 +46,20 @@ def pack_forest(forest) -> dict:
 
 
 def main():
-    models = joblib.load(MODELS / "pipelines.joblib")
-    nb, rf = models["nb"], models["rf"]
+    rf = joblib.load(MODELS / "pipelines.joblib")["rf"]
     feats = rf["features"]
-    if nb["features"].feature_names_ != feats.text_names_:
-        raise ValueError("NB and RF must share one TF-IDF vocabulary")
-
-    log_prob = nb["clf"].feature_log_prob_
-    prior = nb["clf"].class_log_prior_
-    arrays = {
-        "idf": ("d", feats.tfidf_.idf_),
-        "nb_weight": ("d", log_prob[1] - log_prob[0]),
-        **pack_forest(rf["clf"]),
-    }
+    arrays = {"idf": ("d", feats.tfidf_.idf_), **pack_forest(rf["clf"])}
     metrics = json.loads(METRICS.read_text())
     info = {
         "train": metrics["train"], "test": metrics["test"],
         "risk_thresholds": metrics["risk_thresholds"],
-        "models": {k: metrics["models"][k] for k in ("nb", "rf")},
+        "models": {"rf": metrics["models"]["rf"]},
         "rf_top_features": metrics["rf_top_features"],
     }
     dtypes = {"I": "<u4", "H": "<u2", "f": "<f4", "d": "<f8"}
     header = json.dumps({
         "info": info, "features": feats.feature_names_, "n_text": len(feats.text_names_),
-        "stop_words": sorted(STOP_WORDS), "nb_prior": float(prior[1] - prior[0]),
+        "stop_words": sorted(STOP_WORDS),
         "arrays": [[name, code, len(a)] for name, (code, a) in arrays.items()],
     }, separators=(",", ":")).encode()
     blob = MAGIC + struct.pack("<I", len(header)) + header

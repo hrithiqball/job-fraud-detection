@@ -1,4 +1,4 @@
-"""Step 2: train and evaluate the models.   uv run python -m ml.train
+"""Step 2: train and evaluate the Random Forest.   uv run python -m ml.train
 
 Order matters: split -> fit TF-IDF -> SMOTE -> classifier. Everything after the
 split lives in an imblearn Pipeline, so during cross-validation and testing the
@@ -20,7 +20,6 @@ from sklearn.metrics import (
 from sklearn.model_selection import (
     GridSearchCV, StratifiedGroupKFold, StratifiedKFold, cross_val_predict, train_test_split,
 )
-from sklearn.naive_bayes import MultinomialNB
 
 from jobfraud.model import LOW_BELOW, HIGH_ABOVE
 from ml import ROOT
@@ -38,10 +37,6 @@ def make_pipeline(classifier, **features):
         ("smote", SMOTE(random_state=SEED)),
         ("clf", classifier),
     ])
-
-
-def naive_bayes():
-    return make_pipeline(MultinomialNB(), use_metadata=False)
 
 
 def random_forest(**features):
@@ -85,13 +80,12 @@ def main():
     cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
 
     grids = {
-        "nb": (naive_bayes(), {"clf__alpha": [0.01, 0.1, 1.0], "features__max_features": [5000]}),
         "rf": (random_forest(), {
             "features__max_features": [2500, 5000],
             "clf__max_features": ["sqrt", 0.05],
             "clf__min_samples_leaf": [1, 3],
         }),
-        # Same classifier without metadata: separates "metadata helps" from "RF beats NB".
+        # Same classifier without metadata: shows how much the metadata helps.
         "rf_text_only": (random_forest(use_metadata=False), None),
     }
     results, fitted = {}, {}
@@ -144,7 +138,7 @@ def main():
         ],
     }
     MODELS.mkdir(exist_ok=True)
-    joblib.dump({k: fitted[k] for k in ("nb", "rf")}, MODELS / "pipelines.joblib", compress=3)
+    joblib.dump({"rf": fitted["rf"]}, MODELS / "pipelines.joblib", compress=3)
     joblib.dump(test, MODELS / "test_index.joblib")
     METRICS.write_text(json.dumps(report, indent=2))
     print("top features:", [f["feature"] for f in report["rf_top_features"]])

@@ -1,4 +1,4 @@
-"""Pure-Python scoring of the exported models. Runs inside the Worker.
+"""Pure-Python scoring of the exported Random Forest. Runs inside the Worker.
 
 File layout written by ml/export.py: b"JFM1", uint32 header length, JSON header,
 then little-endian arrays back to back in the order listed in the header.
@@ -74,8 +74,6 @@ class FraudModel:
         self.index = {name: i for i, name in enumerate(self.features)}
         self.stop_words = frozenset(header["stop_words"])
         self.idf = arrays["idf"]
-        self.nb_prior = header["nb_prior"]
-        self.nb_weight = arrays["nb_weight"]
         self.roots = arrays["roots"]
         self.feature = arrays["feature"]
         self.threshold = arrays["threshold"]
@@ -98,11 +96,6 @@ class FraudModel:
         }
         return tfidf, meta
 
-    def _naive_bayes(self, x):
-        effects = {c: v * self.nb_weight[c] for c, v in x.items()}
-        score = max(-700.0, min(700.0, self.nb_prior + sum(effects.values())))
-        return 1.0 / (1.0 + math.exp(-score)), effects
-
     def _random_forest(self, x):
         """Average leaf probability, plus how much each feature moved it.
 
@@ -124,18 +117,12 @@ class FraudModel:
         scale = len(self.roots) * VALUE_SCALE
         return total / scale, {c: e / scale for c, e in effects.items()}
 
-    def predict(self, raw: dict, model: str = "rf", top: int = 5) -> dict:
+    def predict(self, raw: dict, top: int = 5) -> dict:
         tfidf, meta = self.vectorize(clean_posting(raw))
-        if model == "nb":
-            x = tfidf
-            probability, effects = self._naive_bayes(x)
-        elif model == "rf":
-            x = {**tfidf, **meta}
-            # scikit-learn trees compare 32-bit floats; do the same.
-            x = dict(zip(x, array("f", x.values())))
-            probability, effects = self._random_forest(x)
-        else:
-            raise ValueError(f"unknown model {model!r}")
+        x = {**tfidf, **meta}
+        # scikit-learn trees compare 32-bit floats; do the same.
+        x = dict(zip(x, array("f", x.values())))
+        probability, effects = self._random_forest(x)
 
         ranked = sorted(effects.items(), key=lambda kv: kv[1])
 
@@ -146,7 +133,6 @@ class FraudModel:
             "fraud_probability": round(probability, 4),
             "risk_category": risk_category(probability),
             "is_fraudulent": probability >= 0.5,
-            "model_used": model,
             "raises_risk": top_reasons([e for e in reversed(ranked) if e[1] > 0][:top]),
             "lowers_risk": top_reasons([e for e in ranked if e[1] < 0][:top]),
         }
