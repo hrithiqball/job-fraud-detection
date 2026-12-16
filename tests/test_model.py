@@ -1,4 +1,4 @@
-"""The exported model must give the same answers as scikit-learn."""
+"""The exported Random Forest must give the same answers as scikit-learn."""
 
 import joblib
 import numpy as np
@@ -26,17 +26,16 @@ def model():
 
 
 @pytest.mark.skipif(not (PIPELINES.exists() and CLEAN.exists()), reason="run ml.clean and ml.train first")
-@pytest.mark.parametrize("name", ["nb", "rf"])
-def test_matches_sklearn_on_the_test_set(model, name):
+def test_matches_sklearn_on_the_test_set(model):
     test = joblib.load(ROOT / "models/test_index.joblib")
     df = pd.read_csv(CLEAN, keep_default_na=False).iloc[test]
-    expected = joblib.load(PIPELINES)[name].predict_proba(df)[:, 1]
+    expected = joblib.load(PIPELINES)["rf"].predict_proba(df)[:, 1]
     # Rebuild API-style input: the two fields stored only as flags need a value.
     got = []
     for r in df.to_dict("records"):
         for f in ("salary_range", "industry"):
             r[f] = "" if r[f"missing_{f}"] else "given"
-        got.append(model.predict(r, name)["fraud_probability"])
+        got.append(model.predict(r)["fraud_probability"])
     np.testing.assert_allclose(got, expected, atol=2e-4)
 
 
@@ -45,3 +44,8 @@ def test_forest_effects_add_up_to_the_probability(model):
     p, effects = model._random_forest(x)
     baseline = sum(model.value[r] for r in model.roots) / len(model.roots) / 65535
     assert p == pytest.approx(baseline + sum(effects.values()))
+
+
+def test_only_random_forest_is_shipped(model):
+    assert list(model.info["models"]) == ["rf"]
+    assert not hasattr(model, "nb_weight")

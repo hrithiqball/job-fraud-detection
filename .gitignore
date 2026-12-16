@@ -15,3 +15,7 @@ models/*.joblib
 
 # Local tool settings
 .claude/
+
+# Local secrets
+.dev.vars
+web/.env.local

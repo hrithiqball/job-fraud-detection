@@ -4,7 +4,29 @@
   "main": "src/entry.py",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["python_workers"],
-  // The dashboard. Files are served first; anything else (/api/...) goes to the Worker.
-  "assets": { "directory": "./public" },
+  // Builds the React app (web/) before `pywrangler dev` and `pywrangler deploy`.
+  "build": { "command": "npm --prefix web ci && npm --prefix web run build" },
+  // The React app. /api/... always goes to the Worker; any other unknown path gets index.html.
+  "assets": {
+    "directory": "./web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "job-fraud-detection",
+      "database_id": "857447d6-a49d-4975-8fb0-dfd3a7ca4498",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Not secret. Same value as VITE_CLERK_PUBLISHABLE_KEY in web/.env.local.
+    "CLERK_PUBLISHABLE_KEY": "",
+    // Optional, comma-separated: the sites allowed to use a Clerk session, e.g. https://job-fraud-detection.harith-610.workers.dev
+    "CLERK_AUTHORIZED_PARTIES": "",
+    "ADMIN_EMAIL": "admin@fraud.pixcel.org"
+    // ADMIN_PASSWORD is a secret: `npx wrangler secret put ADMIN_PASSWORD`, and in .dev.vars for local dev.
+  },
   "observability": { "enabled": true }
 }
